@@ -2,11 +2,26 @@
 
 import { LoginForm } from "@/components/auth/LoginForm"
 import { LoginRequest } from "@/types"
+import { useAuth } from "@/context/AuthContext"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
+  const { signIn } = useAuth()
+  const router = useRouter()
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
   const handleLogin = async (data: LoginRequest) => {
-    // TODO: Implement login logic
-    console.log("Login attempt:", data)
+    setError(null)
+    setLoading(true)
+    const res = await signIn({ email: data.email, password: data.password })
+    setLoading(false)
+    if (res.error) {
+      setError(res.error)
+      return
+    }
+    router.push("/polls")
   }
 
   return (
@@ -18,10 +33,15 @@ export default function LoginPage() {
             Sign in to your account to continue
           </p>
         </div>
-        <LoginForm onSubmit={handleLogin} />
+        {error && (
+          <div className="p-3 text-sm text-red-700 bg-red-100 border border-red-200 rounded">
+            {error}
+          </div>
+        )}
+        <LoginForm onSubmit={handleLogin} isLoading={loading} />
         <div className="text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{" "}
+            Don't have an account? {""}
             <a href="/auth/register" className="font-medium text-blue-600 hover:text-blue-500">
               Sign up here
             </a>

@@ -4,7 +4,7 @@ A modern, full-stack polling application built with Next.js 15, TypeScript, and 
 
 ## 🚀 Features
 
-- **User Authentication**: Secure login and registration system
+- **User Authentication (Supabase)**: Login, registration, session handling
 - **Poll Creation**: Intuitive interface for creating polls with multiple options
 - **Voting System**: Easy voting with real-time result updates
 - **Responsive Design**: Modern UI that works on all devices
@@ -15,149 +15,73 @@ A modern, full-stack polling application built with Next.js 15, TypeScript, and 
 
 ```
 src/
-├── app/                    # Next.js App Router
-│   ├── api/               # API routes
-│   │   ├── auth/          # Authentication endpoints
-│   │   └── polls/         # Poll management endpoints
-│   ├── auth/              # Authentication pages
-│   │   ├── login/         # Login page
-│   │   └── register/      # Registration page
-│   ├── polls/             # Poll-related pages
-│   │   ├── create/        # Create poll page
-│   │   └── page.tsx       # Polls listing page
-│   ├── globals.css        # Global styles
-│   ├── layout.tsx         # Root layout with navigation
-│   └── page.tsx           # Home page
-├── components/             # Reusable components
-│   ├── auth/              # Authentication components
-│   │   ├── LoginForm.tsx  # Login form
-│   │   └── RegisterForm.tsx # Registration form
-│   ├── layout/            # Layout components
-│   │   └── Navigation.tsx # Main navigation
-│   ├── polls/             # Poll-related components
-│   │   ├── CreatePollForm.tsx # Poll creation form
-│   │   └── PollCard.tsx   # Individual poll display
-│   └── ui/                # Base UI components (Shadcn)
-│       ├── button.tsx     # Button component
-│       ├── card.tsx       # Card components
-│       ├── input.tsx      # Input component
-│       └── label.tsx      # Label component
-├── lib/                   # Utility functions
-│   └── utils.ts           # Common utilities
-└── types/                 # TypeScript type definitions
-    └── index.ts           # App-wide types
+├── app/
+│   ├── api/
+│   ├── auth/
+│   │   ├── login/
+│   │   └── register/
+│   ├── polls/
+│   │   └── create/
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── auth/
+│   │   ├── LoginForm.tsx
+│   │   ├── RegisterForm.tsx
+│   │   └── RequireAuth.tsx
+│   ├── layout/
+│   │   └── Navigation.tsx
+│   ├── polls/
+│   │   ├── CreatePollForm.tsx
+│   │   └── PollCard.tsx
+│   └── ui/
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── input.tsx
+│       └── label.tsx
+├── context/
+│   └── AuthContext.tsx
+├── lib/
+│   ├── supabase/
+│   │   └── client.ts
+│   └── utils.ts
+└── types/
+    └── index.ts
 ```
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS 4
-- **UI Components**: Shadcn/ui components
-- **Authentication**: JWT-based (placeholder implementation)
-- **Database**: In-memory mock data (ready for database integration)
+- Next.js 15, React 19, TypeScript
+- Tailwind CSS 4, Shadcn/ui
+- Supabase Auth
 
-## 🚀 Getting Started
+## 🔐 Supabase Auth Setup
 
-### Prerequisites
+1. Create a Supabase project at `https://supabase.com`.
+2. Get your Project URL and Anon Key from Settings → API.
+3. Create a `.env.local` file in the project root with:
 
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone <your-repo-url>
-cd alx_polly
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run the development server:
+4. Restart the dev server:
 ```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+### Auth in App
+- `AuthProvider` (client) initializes session and exposes `user`, `session`, `signIn`, `signUp`, `signOut`.
+- `RequireAuth` (client) wrapper redirects unauthenticated users to `/auth/login`.
+- Login and Register pages use the provider to call Supabase methods.
 
 ## 📱 Available Routes
+- `/auth/login`
+- `/auth/register`
+- `/polls` (public list)
+- `/polls/create` (use `RequireAuth` if you want to protect it)
 
-- **Home**: `/` - Landing page with app overview
-- **Login**: `/auth/login` - User authentication
-- **Register**: `/auth/register` - User registration
-- **Browse Polls**: `/polls` - View all available polls
-- **Create Poll**: `/polls/create` - Create a new poll
-
-## 🔧 Development
-
-### Adding New Features
-
-1. **Components**: Add new components in the appropriate `src/components/` subdirectory
-2. **Pages**: Create new pages in `src/app/` following Next.js App Router conventions
-3. **API Routes**: Add new endpoints in `src/app/api/`
-4. **Types**: Extend the type definitions in `src/types/index.ts`
-
-### Styling
-
-The app uses Tailwind CSS with custom component variants. All UI components follow Shadcn/ui patterns for consistency.
-
-### State Management
-
-Currently using React's built-in state management. Ready for integration with:
-- Zustand (lightweight state management)
-- Redux Toolkit (complex state management)
-- React Query (server state management)
-
-## 🔒 Authentication
-
-The authentication system is currently a placeholder implementation. Ready for integration with:
-- NextAuth.js
-- Clerk
-- Supabase Auth
-- Custom JWT implementation
-
-## 🗄️ Database Integration
-
-The app is ready for database integration. Current mock data can be replaced with:
-- PostgreSQL + Prisma
-- MongoDB + Mongoose
-- Supabase
-- Firebase Firestore
-
-## 🚀 Deployment
-
-Ready for deployment on:
-- Vercel (recommended for Next.js)
-- Netlify
-- AWS Amplify
-- Docker containers
-
-## 📝 TODO
-
-- [ ] Implement real authentication system
-- [ ] Add database integration
-- [ ] Implement real-time voting updates
-- [ ] Add user profile management
-- [ ] Implement poll sharing features
-- [ ] Add analytics and reporting
-- [ ] Implement search and filtering
-- [ ] Add mobile app (React Native)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For support and questions, please open an issue in the GitHub repository.
+## 📝 Notes
+- This repo uses Client Components for pages that need interactivity.
+- Replace mock APIs with real database-backed endpoints when ready.

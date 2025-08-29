@@ -1,10 +1,9 @@
 "use client"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useAuth } from "@/context/AuthContext"
 
 export function Navigation() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false) // TODO: Replace with actual auth state
+  const { user, signOut } = useAuth()
 
   return (
     <nav className="bg-white shadow-sm border-b">
@@ -31,22 +30,22 @@ export function Navigation() {
           </div>
           
           <div className="flex items-center space-x-4">
-            {isAuthenticated ? (
+            {user ? (
               <>
-                <span className="text-sm text-gray-700">Welcome, User!</span>
-                <Button
-                  variant="outline"
-                  onClick={() => setIsAuthenticated(false)}
+                <span className="text-sm text-gray-700">{user.email}</span>
+                <button
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2"
+                  onClick={signOut}
                 >
                   Sign Out
-                </Button>
+                </button>
               </>
             ) : (
               <>
-                <a href="/auth/login" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                <a href="/auth/login" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
                   Sign In
                 </a>
-                <a href="/auth/register" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                <a href="/auth/register" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                   Sign Up
                 </a>
               </>
